@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- features, turned on and off in the settings -->
+    <record id="group_axps_checklist" model="res.groups">
+        <field name="name">Project Suite: Checklists</field>
+    </record>
+    <record id="group_axps_timer" model="res.groups">
+        <field name="name">Project Suite: Task Timer</field>
+    </record>
+    <record id="group_axps_document" model="res.groups">
+        <field name="name">Project Suite: Documents</field>
+    </record>
+    <record id="group_axps_team" model="res.groups">
+        <field name="name">Project Suite: Project Teams</field>
+    </record>
+    <record id="group_axps_category" model="res.groups">
+        <field name="name">Project Suite: Project Categories</field>
+    </record>
+    <record id="group_axps_priority" model="res.groups">
+        <field name="name">Project Suite: Project Priority</field>
+    </record>
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_axps_checklist')), (4, ref('group_axps_timer')), (4, ref('group_axps_document')), (4, ref('group_axps_team')), (4, ref('group_axps_category')), (4, ref('group_axps_priority'))]"/>
+    </record>
+
+    <record id="group_axps_custom_fields" model="res.groups">
+        <field name="name">Project Suite: Custom Task Fields Manager</field>
+        <field name="comment">Creates and changes the custom fields and tabs of tasks.</field>
+    </record>
+    <record id="project.group_project_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_axps_custom_fields'))]"/>
+    </record>
+
+    <!-- companies -->
+    <record id="rule_checklist_company" model="ir.rule">
+        <field name="name">Checklist items: allowed companies</field>
+        <field name="model_id" ref="model_axps_checklist_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_document_company" model="ir.rule">
+        <field name="name">Project documents: allowed companies</field>
+        <field name="model_id" ref="model_axps_document"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_timer_company" model="ir.rule">
+        <field name="name">Task timers: allowed companies</field>
+        <field name="model_id" ref="model_axps_task_timer"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_team_company" model="ir.rule">
+        <field name="name">Project teams: allowed companies</field>
+        <field name="model_id" ref="model_axps_project_team"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_task_template_company" model="ir.rule">
+        <field name="name">Task templates: allowed companies</field>
+        <field name="model_id" ref="model_axps_task_template"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- private projects: documents and checklists follow the project -->
+    <record id="rule_checklist_project_user" model="ir.rule">
+        <field name="name">Checklist items: visible projects</field>
+        <field name="model_id" ref="model_axps_checklist_line"/>
+        <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+        <field name="domain_force">['|', ('scope_project_id.privacy_visibility', 'not in', ['followers', 'invited_users']), '|', ('scope_project_id.message_partner_ids', 'in', [user.partner_id.id]), ('task_id.user_ids', 'in', [user.id])]</field>
+    </record>
+    <record id="rule_checklist_project_manager" model="ir.rule">
+        <field name="name">Checklist items: project managers</field>
+        <field name="model_id" ref="model_axps_checklist_line"/>
+        <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_document_project_user" model="ir.rule">
+        <field name="name">Project documents: visible projects</field>
+        <field name="model_id" ref="model_axps_document"/>
+        <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+        <field name="domain_force">['|', ('project_id.privacy_visibility', 'not in', ['followers', 'invited_users']), '|', ('project_id.message_partner_ids', 'in', [user.partner_id.id]), ('task_id.user_ids', 'in', [user.id])]</field>
+    </record>
+    <record id="rule_document_project_manager" model="ir.rule">
+        <field name="name">Project documents: project managers</field>
+        <field name="model_id" ref="model_axps_document"/>
+        <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- timers: own ones, all for managers and timesheet approvers -->
+    <record id="rule_timer_own_project" model="ir.rule">
+        <field name="name">Task timers: own (project users)</field>
+        <field name="model_id" ref="model_axps_task_timer"/>
+        <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_timer_own_timesheet" model="ir.rule">
+        <field name="name">Task timers: own (timesheet users)</field>
+        <field name="model_id" ref="model_axps_task_timer"/>
+        <field name="groups" eval="[(4, ref('hr_timesheet.group_hr_timesheet_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_timer_all_manager" model="ir.rule">
+        <field name="name">Task timers: all (project managers)</field>
+        <field name="model_id" ref="model_axps_task_timer"/>
+        <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_timer_all_approver" model="ir.rule">
+        <field name="name">Task timers: all (timesheet approvers)</field>
+        <field name="model_id" ref="model_axps_task_timer"/>
+        <field name="groups" eval="[(4, ref('hr_timesheet.group_hr_timesheet_approver'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_form_axps" model="ir.ui.view">
+        <field name="name">project.project.form.axps</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_axps_generate_tasks" type="object" string="Generate Tasks" class="btn-secondary"
+                        groups="project.group_project_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_axps_documents" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        groups="axs_project_suite.group_axps_document">
+                    <field name="axps_document_count" widget="statinfo" string="Documents"/>
+                </button>
+                <button name="action_axps_overdue_tasks" type="object" class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="axps_overdue_count == 0" groups="project.group_project_user">
+                    <field name="axps_overdue_count" widget="statinfo" string="Overdue"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="axps_team_id" groups="axs_project_suite.group_axps_team"/>
+                <field name="axps_category_id" groups="axs_project_suite.group_axps_category"/>
+                <field name="axps_priority" groups="axs_project_suite.group_axps_priority"/>
+                <field name="axps_priority_to_tasks" groups="axs_project_suite.group_axps_priority"/>
+                <field name="axps_stage_template_id" groups="project.group_project_manager"/>
+            </xpath>
+            <xpath expr="//page[@name='description']" position="after">
+                <page string="Checklist" name="axps_checklist" groups="axs_project_suite.group_axps_checklist">
+                    <div class="d-flex gap-2 mb-2">
+                        <button name="action_axps_add_checklist" type="object" string="Add from Template" class="btn-secondary btn-sm"/>
+                        <button name="action_axps_import_checklist" type="object" string="Import" class="btn-secondary btn-sm"/>
+                        <span class="ms-auto" invisible="axps_checklist_count == 0">
+                            <field name="axps_checklist_progress" widget="progressbar" class="o_axps_progress"/>
+                        </span>
+                        <field name="axps_checklist_count" invisible="1"/>
+                    </div>
+                    <field name="axps_checklist_ids">
+                        <tree editable="bottom" decoration-success="state == 'done'" decoration-muted="state == 'cancel'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'new'"/>
+                            <button name="action_done" type="object" icon="fa-check" title="Done" invisible="state == 'done'"/>
+                            <button name="action_cancel" type="object" icon="fa-times" title="Cancel" invisible="state == 'cancel'"/>
+                            <button name="action_reset" type="object" icon="fa-undo" title="To Do" invisible="state == 'new'"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Overview" name="axps_overview">
+                    <div class="row g-3 o_axps_overview">
+                        <div class="col-6 col-lg-2"><div class="o_axps_stat"><field name="axps_open_task_count"/><span>Open Tasks</span></div></div>
+                        <div class="col-6 col-lg-2"><div class="o_axps_stat o_axps_stat_danger"><field name="axps_overdue_count"/><span>Overdue Tasks</span></div></div>
+                        <div class="col-6 col-lg-2"><div class="o_axps_stat"><field name="axps_logged_hours" widget="float_time"/><span>Logged Hours</span></div></div>
+                        <div class="col-6 col-lg-2"><div class="o_axps_stat"><field name="axps_allocated_hours" widget="float_time"/><span>Allocated Hours</span></div></div>
+                        <div class="col-6 col-lg-2"><div class="o_axps_stat"><field name="axps_milestone_progress"/><span>% Milestones Reached</span></div></div>
+                        <div class="col-6 col-lg-2"><div class="o_axps_stat"><field name="axps_checklist_progress"/><span>% Checklist Done</span></div></div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_list_axps" model="ir.ui.view">
+        <field name="name">project.project.list.axps</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="axps_priority" optional="show" widget="badge" decoration-danger="axps_priority == '3'" decoration-warning="axps_priority == '2'" groups="axs_project_suite.group_axps_priority"/>
+                <field name="axps_team_id" optional="show" groups="axs_project_suite.group_axps_team"/>
+                <field name="axps_category_id" optional="show" groups="axs_project_suite.group_axps_category"/>
+                <field name="axps_checklist_progress" widget="progressbar" optional="hide" groups="axs_project_suite.group_axps_checklist"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_search_axps" model="ir.ui.view">
+        <field name="name">project.project.search.axps</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="axps_team_id"/>
+                <field name="axps_category_id"/>
+                <filter string="High and Urgent" name="axps_high" domain="[('axps_priority', 'in', ['2', '3'])]"/>
+                <filter string="Team" name="axps_group_team" context="{'group_by': 'axps_team_id'}"/>
+                <filter string="Category" name="axps_group_category" context="{'group_by': 'axps_category_id'}"/>
+                <filter string="Project Priority" name="axps_group_priority" context="{'group_by': 'axps_priority'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_axps_mass_project_stages" model="ir.actions.act_window">
+        <field name="name">Update Task Stages</field>
+        <field name="res_model">axps.mass.project.stages</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('project.group_project_manager'))]"/>
+    </record>
+</odoo>

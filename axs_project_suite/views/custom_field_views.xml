@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axps_custom_tab_list" model="ir.ui.view">
+        <field name="name">axps.custom.tab.list</field>
+        <field name="model">axps.custom.tab</field>
+        <field name="arch" type="xml">
+            <tree string="Custom Task Tabs" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="group_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_axps_custom_tab" model="ir.actions.act_window">
+        <field name="name">Custom Task Tabs</field>
+        <field name="res_model">axps.custom.tab</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a tab</p>
+            <p>Tabs appear on the task form and hold your custom fields. Limit a tab to some groups if needed.</p>
+        </field>
+    </record>
+
+    <record id="view_axps_custom_field_list" model="ir.ui.view">
+        <field name="name">axps.custom.field.list</field>
+        <field name="model">axps.custom.field</field>
+        <field name="arch" type="xml">
+            <tree string="Custom Task Fields">
+                <field name="sequence" widget="handle"/>
+                <field name="label"/>
+                <field name="field_type"/>
+                <field name="tab_id"/>
+                <field name="required"/>
+                <field name="show_in_list"/>
+                <field name="name" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_axps_custom_field_form" model="ir.ui.view">
+        <field name="name">axps.custom.field.form</field>
+        <field name="model">axps.custom.field</field>
+        <field name="arch" type="xml">
+            <form string="Custom Task Field">
+                <sheet>
+                    <div class="oe_title"><label for="label"/><h1><field name="label" placeholder="e.g. Contract Number"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="field_type" readonly="field_id"/>
+                            <field name="tab_id"/>
+                            <field name="help"/>
+                            <field name="name" invisible="not name"/>
+                            <field name="field_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="required"/>
+                            <field name="tracking" invisible="field_type in ('attachments', 'many2many', 'html', 'signature')"/>
+                            <field name="show_in_list" invisible="field_type in ('attachments', 'html', 'signature', 'text')"/>
+                            <field name="radio" invisible="field_type not in ('selection', 'many2one')"/>
+                            <field name="checkboxes" invisible="field_type != 'many2many'"/>
+                        </group>
+                    </group>
+                    <group invisible="field_type not in ('many2one', 'many2many')">
+                        <field name="model_id" readonly="field_id" options="{'no_create': True}" required="field_type in ('many2one', 'many2many')"/>
+                        <field name="model_domain"/>
+                    </group>
+                    <group invisible="field_type != 'selection'">
+                        <field name="selection_values" placeholder="One option per line" required="field_type == 'selection'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axps_custom_field" model="ir.actions.act_window">
+        <field name="name">Custom Task Fields</field>
+        <field name="res_model">axps.custom.field</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a custom task field</p>
+            <p>Text, numbers, dates, options, links to records, files, stars, colors or signatures, shown in a tab of the task form.</p>
+        </field>
+    </record>
+
+    <!-- rewritten when custom fields or tabs change -->
+    <data noupdate="1">
+    <record id="view_task_form_custom_fields" model="ir.ui.view">
+        <field name="name">project.task.form.axps.custom.fields</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">90</field>
+        <field name="active" eval="False"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside"/>
+        </field>
+    </record>
+    <record id="view_task_list_custom_fields" model="ir.ui.view">
+        <field name="name">project.task.list.axps.custom.fields</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="priority">90</field>
+        <field name="active" eval="False"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after"/>
+        </field>
+    </record>
+    </data>
+</odoo>

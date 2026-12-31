@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_axps" model="ir.ui.view">
+        <field name="name">project.task.form.axps</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_axps_timer_start" type="object" string="Start Timer" class="btn-primary o_axps_timer_start"
+                        icon="fa-play" invisible="axps_timer_running or not project_id" groups="axs_project_suite.group_axps_timer"/>
+                <button name="action_axps_timer_stop" type="object" string="Stop Timer" class="btn-danger o_axps_timer_stop"
+                        icon="fa-stop" invisible="not axps_timer_running" groups="axs_project_suite.group_axps_timer"/>
+                <button name="action_axps_send_email" type="object" string="Send by Email" class="btn-secondary o_axps_send"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_axps_documents" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        groups="axs_project_suite.group_axps_document">
+                    <field name="axps_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="axps_priority" groups="axs_project_suite.group_axps_priority"/>
+                <field name="axps_start_date"/>
+                <field name="axps_timer_running" invisible="1"/>
+                <field name="axps_timer_start" string="Timer Started" invisible="not axps_timer_running" readonly="1" groups="axs_project_suite.group_axps_timer"/>
+                <field name="axps_team_id" invisible="not axps_team_id" groups="axs_project_suite.group_axps_team"/>
+                <field name="axps_category_id" invisible="not axps_category_id" groups="axs_project_suite.group_axps_category"/>
+            </xpath>
+            <xpath expr="//page[@name='description_page']" position="after">
+                <page string="Checklist" name="axps_checklist" groups="axs_project_suite.group_axps_checklist">
+                    <div class="d-flex gap-2 mb-2">
+                        <button name="action_axps_add_checklist" type="object" string="Add from Template" class="btn-secondary btn-sm o_axps_add_checklist"/>
+                        <button name="action_axps_import_checklist" type="object" string="Import" class="btn-secondary btn-sm"/>
+                        <span class="ms-auto" invisible="axps_checklist_count == 0">
+                            <field name="axps_checklist_progress" widget="progressbar" class="o_axps_progress"/>
+                        </span>
+                        <field name="axps_checklist_count" invisible="1"/>
+                    </div>
+                    <field name="axps_checklist_ids">
+                        <tree editable="bottom" decoration-success="state == 'done'" decoration-muted="state == 'cancel'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'new'"/>
+                            <button name="action_done" type="object" icon="fa-check" title="Done" invisible="state == 'done'"/>
+                            <button name="action_cancel" type="object" icon="fa-times" title="Cancel" invisible="state == 'cancel'"/>
+                            <button name="action_reset" type="object" icon="fa-undo" title="To Do" invisible="state == 'new'"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_list_axps" model="ir.ui.view">
+        <field name="name">project.task.list.axps</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="axps_priority" optional="show" widget="badge" decoration-danger="axps_priority == '3'" decoration-warning="axps_priority == '2'" groups="axs_project_suite.group_axps_priority"/>
+                <field name="axps_start_date" optional="hide"/>
+                <field name="axps_checklist_progress" widget="progressbar" optional="show" groups="axs_project_suite.group_axps_checklist"/>
+                <field name="axps_category_id" optional="hide" groups="axs_project_suite.group_axps_category"/>
+                <field name="axps_team_id" optional="hide" groups="axs_project_suite.group_axps_team"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_kanban_axps" model="ir.ui.view">
+        <field name="name">project.task.kanban.axps</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='kanban-box']//field[@name='tag_ids']" position="after">
+                <div class="o_axps_kanban_extra d-flex align-items-center gap-2">
+                    <field name="axps_checklist_count" invisible="1"/>
+                    <field name="axps_timer_running" invisible="1"/>
+                    <span t-if="record.axps_checklist_count.raw_value" class="small text-muted o_axps_kanban_checklist" groups="axs_project_suite.group_axps_checklist" title="Checklist done">
+                        <field name="axps_checklist_progress" invisible="1"/>
+                        <i class="fa fa-check-square-o" role="img" aria-label="Checklist"/> <t t-out="Math.round(record.axps_checklist_progress.raw_value)"/>%
+                    </span>
+                    <button name="action_axps_timer_start" type="object" class="btn btn-link btn-sm p-0 ms-auto o_axps_kanban_play"
+                            title="Start the timer" invisible="axps_timer_running" groups="axs_project_suite.group_axps_timer">
+                        <i class="fa fa-play-circle" role="img" aria-label="Start the timer"/>
+                    </button>
+                    <button name="action_axps_timer_stop" type="object" class="btn btn-link btn-sm p-0 ms-auto text-danger o_axps_kanban_stop"
+                            title="Stop the timer" invisible="not axps_timer_running" groups="axs_project_suite.group_axps_timer">
+                        <i class="fa fa-stop-circle" role="img" aria-label="Stop the timer"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_search_axps" model="ir.ui.view">
+        <field name="name">project.task.search.axps</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="axps_team_id"/>
+                <field name="axps_category_id"/>
+                <filter string="Overdue" name="axps_overdue" domain="[('axps_is_overdue', '=', True)]"/>
+                <filter string="High and Urgent" name="axps_high" domain="[('axps_priority', 'in', ['2', '3'])]"/>
+                <filter string="Starting This Week" name="axps_starting" domain="[('axps_start_date', '&gt;=', context_today().strftime('%Y-%m-%d')), ('axps_start_date', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Subtasks" name="axps_subtasks" domain="[('parent_id', '!=', False)]"/>
+                <filter string="Task Priority" name="axps_group_priority" context="{'group_by': 'axps_priority'}"/>
+                <filter string="Team" name="axps_group_team" context="{'group_by': 'axps_team_id'}"/>
+                <filter string="Category" name="axps_group_category" context="{'group_by': 'axps_category_id'}"/>
+                <filter string="Parent Task" name="axps_group_parent" context="{'group_by': 'parent_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_type_form_axps" model="ir.ui.view">
+        <field name="name">project.task.type.form.axps</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fold']" position="after">
+                <field name="axps_user_ids" widget="many2many_avatar_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_axps_mass_task_update" model="ir.actions.act_window">
+        <field name="name">Mass Update</field>
+        <field name="res_model">axps.mass.task.update</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_view_types">list,kanban</field>
+    </record>
+
+    <record id="action_axps_subtask_analysis" model="ir.actions.act_window">
+        <field name="name">Subtask Analysis</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="domain">[('parent_id', '!=', False)]</field>
+        <field name="context">{'search_default_axps_group_parent': 1}</field>
+    </record>
+</odoo>

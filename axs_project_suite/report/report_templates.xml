@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_project_detail_document">
+        <t t-call="web.external_layout">
+            <t t-set="summary" t-value="o._axps_task_summary()"/>
+            <div class="page">
+                <h2 t-out="o.name"/>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div t-if="o.partner_id"><strong>Customer:</strong> <span t-out="o.partner_id.display_name"/></div>
+                        <div t-if="o.user_id"><strong>Project Manager:</strong> <span t-out="o.user_id.name"/></div>
+                        <div t-if="o.axps_team_id"><strong>Team:</strong> <span t-out="o.axps_team_id.name"/></div>
+                        <div t-if="o.axps_category_id"><strong>Category:</strong> <span t-out="o.axps_category_id.name"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div t-if="o.date_start"><strong>Start:</strong> <span t-out="o.date_start" t-options="{'widget': 'date'}"/></div>
+                        <div t-if="o.date"><strong>End:</strong> <span t-out="o.date" t-options="{'widget': 'date'}"/></div>
+                        <div><strong>Tasks:</strong> <span t-out="summary['open']"/> open, <span t-out="summary['closed']"/> closed, <span t-out="summary['overdue']"/> overdue</div>
+                        <div><strong>Hours:</strong> <span t-out="'%.2f' % o.axps_logged_hours"/> logged of <span t-out="'%.2f' % o.axps_allocated_hours"/> allocated</div>
+                        <div t-if="o.axps_checklist_count"><strong>Checklist:</strong> <span t-out="'%.0f' % o.axps_checklist_progress"/> % done</div>
+                    </div>
+                </div>
+                <h4>Tasks</h4>
+                <table class="table table-sm o_main_table">
+                    <thead><tr><th>Task</th><th>Stage</th><th>Assignees</th><th>Deadline</th><th class="text-end">Allocated</th><th class="text-end">Checklist</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="summary['tasks']" t-as="task">
+                            <td><span t-out="task.name"/><span t-if="task.axps_is_overdue" class="text-danger"> (overdue)</span></td>
+                            <td t-out="task.stage_id.name or ''"/>
+                            <td t-out="', '.join(task.user_ids.mapped('name'))"/>
+                            <td><t t-if="summary['deadline'][task.id]" t-out="summary['deadline'][task.id]" t-options="{'widget': 'date'}"/></td>
+                            <td class="text-end" t-out="'%.2f' % (task[summary['hours_field']] or 0.0)"/>
+                            <td class="text-end"><t t-if="task.axps_checklist_count"><t t-out="'%.0f' % task.axps_checklist_progress"/> %</t></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <t t-if="o.axps_checklist_ids">
+                    <h4>Project Checklist</h4>
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr t-foreach="o.axps_checklist_ids" t-as="line">
+                                <td style="width: 70%;"><span t-out="line.name"/><div t-if="line.description" class="text-muted small" t-out="line.description"/></td>
+                                <td t-out="dict(line._fields['state']._description_selection(line.env)).get(line.state)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-set="milestones" t-value="o.env['project.milestone'].search([('project_id', '=', o.id)])"/>
+                <t t-if="milestones">
+                    <h4>Milestones</h4>
+                    <table class="table table-sm">
+                        <thead><tr><th>Milestone</th><th>Deadline</th><th>Stage</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="milestones" t-as="m">
+                                <td t-out="m.name"/>
+                                <td><t t-if="m.deadline" t-out="m.deadline" t-options="{'widget': 'date'}"/></td>
+                                <td t-out="dict(m._fields['axps_state']._description_selection(m.env)).get(m.axps_state)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_project_detail">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="axs_project_suite.report_project_detail_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_task_detail_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2 t-out="o.name"/>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div t-if="o.project_id"><strong>Project:</strong> <span t-out="o.project_id.name"/></div>
+                        <div t-if="o.stage_id"><strong>Stage:</strong> <span t-out="o.stage_id.name"/></div>
+                        <div t-if="o.user_ids"><strong>Assignees:</strong> <span t-out="', '.join(o.user_ids.mapped('name'))"/></div>
+                        <div t-if="o.partner_id"><strong>Customer:</strong> <span t-out="o.partner_id.display_name"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div t-if="o.axps_start_date"><strong>Start:</strong> <span t-out="o.axps_start_date" t-options="{'widget': 'date'}"/></div>
+                        <div t-if="o.date_deadline"><strong>Deadline:</strong> <span t-out="o.date_deadline" t-options="{'widget': 'date'}"/></div>
+                        <div t-if="o.tag_ids"><strong>Tags:</strong> <span t-out="', '.join(o.tag_ids.mapped('name'))"/></div>
+                        <div t-if="o.axps_checklist_count"><strong>Checklist:</strong> <span t-out="'%.0f' % o.axps_checklist_progress"/> % done</div>
+                    </div>
+                </div>
+                <div t-if="o.description" class="mb-3" t-out="o.description"/>
+                <t t-if="o.axps_checklist_ids">
+                    <h4>Checklist</h4>
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr t-foreach="o.axps_checklist_ids" t-as="line">
+                                <td style="width: 70%;"><span t-out="line.name"/><div t-if="line.description" class="text-muted small" t-out="line.description"/></td>
+                                <td t-out="dict(line._fields['state']._description_selection(line.env)).get(line.state)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-if="o.child_ids">
+                    <h4>Subtasks</h4>
+                    <table class="table table-sm">
+                        <thead><tr><th>Subtask</th><th>Stage</th><th>Assignees</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="o.child_ids" t-as="child">
+                                <td t-out="child.name"/>
+                                <td t-out="child.stage_id.name or ''"/>
+                                <td t-out="', '.join(child.user_ids.mapped('name'))"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-if="o.timesheet_ids">
+                    <h4>Timesheets</h4>
+                    <table class="table table-sm">
+                        <thead><tr><th>Date</th><th>Employee</th><th>Description</th><th class="text-end">Hours</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="o.timesheet_ids" t-as="line">
+                                <td t-out="line.date" t-options="{'widget': 'date'}"/>
+                                <td t-out="line.employee_id.name or ''"/>
+                                <td t-out="line.name or ''"/>
+                                <td class="text-end" t-out="'%.2f' % line.unit_amount"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_task_detail">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="axs_project_suite.report_task_detail_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

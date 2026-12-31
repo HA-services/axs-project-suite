@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axps_category_list" model="ir.ui.view">
+        <field name="name">axps.project.category.list</field>
+        <field name="model">axps.project.category</field>
+        <field name="arch" type="xml">
+            <list string="Project Categories" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="color" widget="color_picker"/>
+                <field name="project_count"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_axps_category" model="ir.actions.act_window">
+        <field name="name">Project Categories</field>
+        <field name="res_model">axps.project.category</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a project category</p>
+            <p>Group projects by kind of work, such as Implementation, Support or Internal.</p>
+        </field>
+    </record>
+
+    <record id="view_axps_team_kanban" model="ir.ui.view">
+        <field name="name">axps.project.team.kanban</field>
+        <field name="model">axps.project.team</field>
+        <field name="arch" type="xml">
+            <kanban class="o_axps_team_kanban">
+                <field name="color"/>
+                <field name="project_count"/>
+                <field name="member_count"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div class="text-muted">Leader: <field name="leader_id"/></div>
+                        <field name="member_ids" widget="many2many_avatar_user"/>
+                        <div class="mt-2 small"><field name="project_count"/> projects, <field name="member_count"/> people</div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_axps_team_list" model="ir.ui.view">
+        <field name="name">axps.project.team.list</field>
+        <field name="model">axps.project.team</field>
+        <field name="arch" type="xml">
+            <list string="Project Teams">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="leader_id" widget="many2one_avatar_user"/>
+                <field name="member_ids" widget="many2many_avatar_user"/>
+                <field name="project_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_axps_team_form" model="ir.ui.view">
+        <field name="name">axps.project.team.form</field>
+        <field name="model">axps.project.team</field>
+        <field name="arch" type="xml">
+            <form string="Project Team">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_projects" type="object" class="oe_stat_button" icon="folder_open">
+                            <field name="project_count" widget="statinfo" string="Projects"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Implementation Team"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="leader_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Members" name="members">
+                            <field name="member_ids" widget="many2many_avatar_user" options="{'no_create': True}"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What the team works on"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_axps_team" model="ir.actions.act_window">
+        <field name="name">Project Teams</field>
+        <field name="res_model">axps.project.team</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a project team</p>
+            <p>Give projects a team with a leader and members, then group projects and tasks by team.</p>
+        </field>
+    </record>
+
+    <record id="view_axps_stage_template_list" model="ir.ui.view">
+        <field name="name">axps.stage.template.list</field>
+        <field name="model">axps.stage.template</field>
+        <field name="arch" type="xml">
+            <list string="Stage Templates">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="stage_ids" widget="many2many_tags"/>
+                <field name="is_default"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_axps_stage_template_form" model="ir.ui.view">
+        <field name="name">axps.stage.template.form</field>
+        <field name="model">axps.stage.template</field>
+        <field name="arch" type="xml">
+            <form string="Stage Template">
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Software Delivery"/></h1></div>
+                    <group>
+                        <field name="is_default"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="stage_ids">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="fold"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axps_stage_template" model="ir.actions.act_window">
+        <field name="name">Stage Templates</field>
+        <field name="res_model">axps.stage.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a stage template</p>
+            <p>A set of task stages to give a project in one step, or by default to every new project.</p>
+        </field>
+    </record>
+</odoo>

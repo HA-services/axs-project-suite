@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axps_timer_list" model="ir.ui.view">
+        <field name="name">axps.task.timer.list</field>
+        <field name="model">axps.task.timer</field>
+        <field name="arch" type="xml">
+            <list string="Timers" create="0" decoration-info="running">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="start"/>
+                <field name="stop"/>
+                <field name="duration" widget="float_time" sum="Total"/>
+                <field name="description" optional="show"/>
+                <field name="timesheet_id" optional="hide"/>
+                <field name="running" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_axps_timer_form" model="ir.ui.view">
+        <field name="name">axps.task.timer.form</field>
+        <field name="model">axps.task.timer</field>
+        <field name="arch" type="xml">
+            <form string="Timer" create="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="1"/>
+                            <field name="task_id" readonly="1"/>
+                            <field name="project_id"/>
+                        </group>
+                        <group>
+                            <field name="start" groups="!project.group_project_manager" readonly="1"/>
+                            <field name="start" groups="project.group_project_manager"/>
+                            <field name="stop" groups="!project.group_project_manager" readonly="1"/>
+                            <field name="stop" groups="project.group_project_manager"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="timesheet_id"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_axps_timer_search" model="ir.ui.view">
+        <field name="name">axps.task.timer.search</field>
+        <field name="model">axps.task.timer</field>
+        <field name="arch" type="xml">
+            <search string="Timers">
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="user_id"/>
+                <filter string="Running" name="running" domain="[('running', '=', True)]"/>
+                <filter string="My Timers" name="mine" domain="[('user_id', '=', uid)]"/>
+                <filter string="Started" name="start" date="start"/>
+                <group>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Task" name="group_task" context="{'group_by': 'task_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_axps_timer" model="ir.actions.act_window">
+        <field name="name">Task Timers</field>
+        <field name="res_model">axps.task.timer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No timer yet</p>
+            <p>Start a timer from a task; stopping it records a timesheet line.</p>
+        </field>
+    </record>
+</odoo>

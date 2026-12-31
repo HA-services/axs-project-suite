@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_axps_documents" name="Documents" parent="project.menu_main_pm" sequence="4"
+              action="action_axps_document" groups="axs_project_suite.group_axps_document"/>
+    <menuitem id="menu_axps_milestones" name="Milestones" parent="project.menu_main_pm" sequence="5"
+              action="action_axps_milestone" groups="project.group_project_milestone"/>
+    <menuitem id="menu_axps_timers" name="Timers" parent="project.menu_project_report" sequence="40"
+              action="action_axps_timer" groups="axs_project_suite.group_axps_timer"/>
+    <menuitem id="menu_axps_checklist_lines" name="Checklist Items" parent="project.menu_project_report" sequence="41"
+              action="action_axps_checklist_line" groups="axs_project_suite.group_axps_checklist"/>
+    <menuitem id="menu_axps_subtasks" name="Subtask Analysis" parent="project.menu_project_report" sequence="42"
+              action="action_axps_subtask_analysis"/>
+
+    <menuitem id="menu_axps_config" name="Project Suite" parent="project.menu_project_config" sequence="60"
+              groups="project.group_project_manager"/>
+    <menuitem id="menu_axps_category" name="Project Categories" parent="menu_axps_config" sequence="1"
+              action="action_axps_category" groups="axs_project_suite.group_axps_category"/>
+    <menuitem id="menu_axps_team" name="Project Teams" parent="menu_axps_config" sequence="2"
+              action="action_axps_team" groups="axs_project_suite.group_axps_team"/>
+    <menuitem id="menu_axps_stage_template" name="Stage Templates" parent="menu_axps_config" sequence="3"
+              action="action_axps_stage_template"/>
+    <menuitem id="menu_axps_task_template" name="Task Templates" parent="menu_axps_config" sequence="4"
+              action="action_axps_task_template"/>
+    <menuitem id="menu_axps_checklist_template" name="Checklist Templates" parent="menu_axps_config" sequence="5"
+              action="action_axps_checklist_template" groups="axs_project_suite.group_axps_checklist"/>
+    <menuitem id="menu_axps_checklist_import" name="Import Checklist Template" parent="menu_axps_config" sequence="6"
+              action="action_axps_checklist_import" groups="axs_project_suite.group_axps_checklist"/>
+    <menuitem id="menu_axps_custom_field" name="Custom Task Fields" parent="menu_axps_config" sequence="7"
+              action="action_axps_custom_field" groups="axs_project_suite.group_axps_custom_fields"/>
+    <menuitem id="menu_axps_custom_tab" name="Custom Task Tabs" parent="menu_axps_config" sequence="8"
+              action="action_axps_custom_tab" groups="axs_project_suite.group_axps_custom_fields"/>
+</odoo>

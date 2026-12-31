@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- features, turned on and off in the settings -->
+    <record id="group_axps_checklist" model="res.groups">
+        <field name="name">Project Suite: Checklists</field>
+    </record>
+    <record id="group_axps_timer" model="res.groups">
+        <field name="name">Project Suite: Task Timer</field>
+    </record>
+    <record id="group_axps_document" model="res.groups">
+        <field name="name">Project Suite: Documents</field>
+    </record>
+    <record id="group_axps_team" model="res.groups">
+        <field name="name">Project Suite: Project Teams</field>
+    </record>
+    <record id="group_axps_category" model="res.groups">
+        <field name="name">Project Suite: Project Categories</field>
+    </record>
+    <record id="group_axps_priority" model="res.groups">
+        <field name="name">Project Suite: Project Priority</field>
+    </record>
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_axps_checklist')), (4, ref('group_axps_timer')), (4, ref('group_axps_document')), (4, ref('group_axps_team')), (4, ref('group_axps_category')), (4, ref('group_axps_priority'))]"/>
+    </record>
+
+    <record id="group_axps_custom_fields" model="res.groups">
+        <field name="name">Project Suite: Custom Task Fields Manager</field>
+        <field name="comment">Creates and changes the custom fields and tabs of tasks.</field>
+    </record>
+    <record id="project.group_project_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_axps_custom_fields'))]"/>
+    </record>
+
+    <!-- companies -->
+
+    <!-- private projects: documents and checklists follow the project -->
+
+    <!-- timers: own ones, all for managers and timesheet approvers -->
+</odoo>

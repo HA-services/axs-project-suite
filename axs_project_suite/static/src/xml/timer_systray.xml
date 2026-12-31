@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="axs_project_suite.TimerSystray">
+        <div t-if="this.state.enabled and this.state.running" class="o_axps_timer_systray d-flex align-items-center">
+            <button class="btn btn-link o_axps_timer_open d-flex align-items-center gap-1 px-2" t-att-title="this.state.project + ' / ' + this.state.task"
+                    t-on-click="() => this.openTask()">
+                <span class="o_axps_timer_dot"/>
+                <span class="o_axps_timer_clock" t-out="this.clock"/>
+                <span class="o_axps_timer_task d-none d-md-inline text-truncate" t-out="this.state.task"/>
+            </button>
+            <button class="btn btn-link px-1 o_axps_timer_systray_stop" title="Stop the timer" t-on-click="(ev) => this.stop(ev)">
+                <i class="oi" data-icon="stop_circle" role="img" aria-label="Stop the timer"/>
+            </button>
+        </div>
+    </t>
+</templates>

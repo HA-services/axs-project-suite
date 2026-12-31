@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_project_detail" model="ir.actions.report">
+        <field name="name">Project Detail</field>
+        <field name="model">project.project</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_project_suite.report_project_detail</field>
+        <field name="print_report_name">'Project - %s' % object.name</field>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_task_detail" model="ir.actions.report">
+        <field name="name">Task Detail</field>
+        <field name="model">project.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_project_suite.report_task_detail</field>
+        <field name="print_report_name">'Task - %s' % object.name</field>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_server_task_excel" model="ir.actions.server">
+        <field name="name">Export to Excel</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_axps_export_excel()</field>
+    </record>
+</odoo>

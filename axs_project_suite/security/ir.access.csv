@@ -1,0 +1,38 @@
+id,name,model_id,group_id/id,operation,domain
+access_category_user,category user,axps.project.category,base.group_user,r,
+access_category_manager,category manager,axps.project.category,project.group_project_manager,crud,
+access_team_user,team user,axps.project.team,base.group_user,r,
+access_team_manager,team manager,axps.project.team,project.group_project_manager,crud,
+access_stage_template_user,stage template user,axps.stage.template,base.group_user,r,
+access_stage_template_manager,stage template manager,axps.stage.template,project.group_project_manager,crud,
+access_checklist_template_user,checklist template user,axps.checklist.template,base.group_user,r,
+access_checklist_template_manager,checklist template manager,axps.checklist.template,project.group_project_manager,crud,
+access_checklist_template_line_user,checklist template line user,axps.checklist.template.line,base.group_user,r,
+access_checklist_template_line_manager,checklist template line manager,axps.checklist.template.line,project.group_project_manager,crud,
+access_checklist_line_user,checklist line user,axps.checklist.line,project.group_project_user,crud,"['|', ('scope_project_id.privacy_visibility', 'not in', ['followers', 'invited_users']), '|', ('scope_project_id.message_partner_ids', 'in', [user.partner_id.id]), ('task_id.user_ids', 'in', [user.id])]"
+access_task_template_user,task template user,axps.task.template,project.group_project_user,r,
+access_task_template_manager,task template manager,axps.task.template,project.group_project_manager,crud,
+access_task_template_line_user,task template line user,axps.task.template.line,project.group_project_user,r,
+access_task_template_line_manager,task template line manager,axps.task.template.line,project.group_project_manager,crud,
+access_document_user,document user,axps.document,project.group_project_user,crud,"['|', ('project_id.privacy_visibility', 'not in', ['followers', 'invited_users']), '|', ('project_id.message_partner_ids', 'in', [user.partner_id.id]), ('task_id.user_ids', 'in', [user.id])]"
+access_timer_reader,timer reader,axps.task.timer,project.group_project_user,r,"[('user_id', '=', user.id)]"
+access_timer_user,timer user,axps.task.timer,hr_timesheet.group_hr_timesheet_user,crud,"[('user_id', '=', user.id)]"
+access_custom_tab_user,custom tab user,axps.custom.tab,base.group_user,r,
+access_custom_tab_manager,custom tab manager,axps.custom.tab,group_axps_custom_fields,crud,
+access_custom_field_user,custom field user,axps.custom.field,base.group_user,r,
+access_custom_field_manager,custom field manager,axps.custom.field,group_axps_custom_fields,crud,
+access_mass_task_update,mass task update,axps.mass.task.update,project.group_project_user,crud,
+access_mass_project_stages,mass project stages,axps.mass.project.stages,project.group_project_manager,crud,
+access_generate_tasks,generate tasks,axps.generate.tasks,project.group_project_manager,crud,
+access_checklist_apply,checklist apply,axps.checklist.apply,project.group_project_user,crud,
+access_checklist_import,checklist import,axps.checklist.import,project.group_project_user,crud,
+access_timer_stop,timer stop,axps.timer.stop,hr_timesheet.group_hr_timesheet_user,crud,
+access_checklist_line_manager,checklist line manager,axps.checklist.line,project.group_project_manager,crud,
+access_document_manager,document manager,axps.document,project.group_project_manager,crud,
+access_timer_manager,timer manager,axps.task.timer,project.group_project_manager,crud,
+access_timer_approver,timer approver,axps.task.timer,hr_timesheet.group_hr_timesheet_approver,crud,
+rule_checklist_company,Checklist items: allowed companies,axps.checklist.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_document_company,Project documents: allowed companies,axps.document,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_timer_company,Task timers: allowed companies,axps.task.timer,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_team_company,Project teams: allowed companies,axps.project.team,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_task_template_company,Task templates: allowed companies,axps.task.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

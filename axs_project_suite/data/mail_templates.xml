@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_task_send" model="mail.template">
+        <field name="name">Project Suite: Send Task</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="subject">{{ object.name }}{{ object.project_id and (' - ' + object.project_id.name) or '' }}</field>
+        <field name="email_from">{{ (user.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1f2937;">
+    <p>Hello<t t-if="object.partner_id"> <t t-out="object.partner_id.name or ''"/></t>,</p>
+    <p>Here are the details of the task <strong t-out="object.name or ''"/>.</p>
+    <table cellpadding="6" cellspacing="0" style="border-collapse: collapse; margin: 12px 0;">
+        <tr t-if="object.project_id"><td style="color: #6b7280;">Project</td><td t-out="object.project_id.name or ''"/></tr>
+        <tr t-if="object.stage_id"><td style="color: #6b7280;">Stage</td><td t-out="object.stage_id.name or ''"/></tr>
+        <tr t-if="object.user_ids"><td style="color: #6b7280;">Assigned to</td><td t-out="', '.join(object.user_ids.mapped('name'))"/></tr>
+        <tr t-if="object.date_deadline"><td style="color: #6b7280;">Deadline</td><td t-out="object.date_deadline" t-options="{'widget': 'date'}"/></tr>
+    </table>
+    <div t-if="object.description" t-out="object.description"/>
+    <p>Best regards,<br/><t t-out="user.name or ''"/></p>
+</div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_task_start" model="mail.template">
+        <field name="name">Project Suite: Task Starts Soon</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="subject">Starts on {{ format_date(object.axps_start_date) }}: {{ object.name }}</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+    <p>The task <strong t-out="object.name or ''"/><t t-if="object.project_id"> of <t t-out="object.project_id.name or ''"/></t> starts on <strong t-out="format_date(object.axps_start_date)"/>.</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_task_overdue" model="mail.template">
+        <field name="name">Project Suite: Task Overdue</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="subject">Overdue: {{ object.name }}</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+    <p>The task <strong t-out="object.name or ''"/><t t-if="object.project_id"> of <t t-out="object.project_id.name or ''"/></t> is overdue by <strong t-out="object.axps_overdue_days"/> days.</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_overdue_digest" model="mail.template">
+        <field name="name">Project Suite: Overdue Digest</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="subject">Overdue tasks</field>
+        <field name="body_html" type="html"><p>Overdue tasks</p></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <template id="overdue_digest_body">
+        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1f2937;">
+            <p>Hello <t t-out="user.name"/>,</p>
+            <p>These tasks assigned to you are past their deadline:</p>
+            <table cellpadding="6" cellspacing="0" style="border-collapse: collapse;">
+                <tr style="background: #f3f4f6;"><th style="text-align: left;">Task</th><th style="text-align: left;">Project</th><th style="text-align: left;">Deadline</th><th style="text-align: right;">Days Overdue</th></tr>
+                <tr t-foreach="tasks" t-as="task">
+                    <td style="border-bottom: 1px solid #e5e7eb;" t-out="task.name"/>
+                    <td style="border-bottom: 1px solid #e5e7eb;" t-out="task.project_id.name or ''"/>
+                    <td style="border-bottom: 1px solid #e5e7eb;" t-out="deadline(task)" t-options="{'widget': 'date'}"/>
+                    <td style="border-bottom: 1px solid #e5e7eb; text-align: right;" t-out="task.axps_overdue_days"/>
+                </tr>
+            </table>
+            <p>Best regards,<br/><t t-out="company.name"/></p>
+        </div>
+    </template>
+
+    <record id="mail_template_document_expiry" model="mail.template">
+        <field name="name">Project Suite: Document Expiry</field>
+        <field name="model_id" ref="model_axps_document"/>
+        <field name="subject">Document expiry: {{ object.name }}</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+    <p>Hello,</p>
+    <p>The document <strong t-out="object.name or ''"/><t t-if="object.project_id"> of the project <t t-out="object.project_id.name or ''"/></t><t t-if="object.task_id"> (task <t t-out="object.task_id.name or ''"/>)</t>
+        <t t-if="object.days_left &lt; 0">expired on</t><t t-elif="object.days_left == 0">expires today,</t><t t-else="">expires on</t>
+        <strong t-out="format_date(object.expiry_date)"/>.</p>
+    <p t-if="object.description" t-out="object.description"/>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

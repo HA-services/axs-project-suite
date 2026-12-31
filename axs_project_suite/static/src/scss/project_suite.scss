@@ -1,0 +1,64 @@
+.o_axps_timer_systray {
+    .btn {
+        color: inherit;
+    }
+
+    .o_axps_timer_dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #ef4444;
+        animation: o_axps_pulse 1.6s ease-in-out infinite;
+    }
+
+    .o_axps_timer_clock {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+    }
+
+    .o_axps_timer_task {
+        max-width: 160px;
+    }
+}
+
+@keyframes o_axps_pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+.o_axps_overview {
+    .o_axps_stat {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 14px;
+        border: 1px solid rgba(127, 127, 127, 0.25);
+        border-left: 4px solid #0d9488;
+        border-radius: 8px;
+
+        .o_field_widget,
+        > span:first-child {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        > span:last-child {
+            font-size: 12px;
+            opacity: 0.75;
+        }
+    }
+
+    .o_axps_stat_danger {
+        border-left-color: #dc2626;
+    }
+}
+
+.o_axps_progress {
+    min-width: 160px;
+}
+
+.o_axps_kanban_extra .btn-link {
+    font-size: 16px;
+    line-height: 1;
+}

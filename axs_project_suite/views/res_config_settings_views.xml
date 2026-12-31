@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axps" model="ir.ui.view">
+        <field name="name">res.config.settings.form.axps</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='project']" position="inside">
+                <block title="Project Suite" name="axps_features">
+                    <setting id="axps_checklist" help="Checklists on projects and tasks, with templates and spreadsheet import.">
+                        <field name="group_axps_checklist"/>
+                    </setting>
+                    <setting id="axps_timer" help="Start and stop a timer on tasks; the time goes to the timesheet.">
+                        <field name="group_axps_timer"/>
+                        <div class="content-group mt8" invisible="not group_axps_timer">
+                            <div class="row">
+                                <label for="axps_timer_rounding" string="Round up to" class="col-6 o_light_label"/>
+                                <div class="col-6"><field name="axps_timer_rounding" class="oe_inline"/> minutes</div>
+                            </div>
+                            <div class="row">
+                                <label for="axps_timer_minimum" string="At least" class="col-6 o_light_label"/>
+                                <div class="col-6"><field name="axps_timer_minimum" class="oe_inline"/> minutes</div>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="axps_document" help="Documents on projects and tasks with expiry dates and reminders.">
+                        <field name="group_axps_document"/>
+                        <div class="content-group mt8" invisible="not group_axps_document">
+                            <field name="axps_doc_notice_days" class="oe_inline"/> days before expiry
+                        </div>
+                    </setting>
+                    <setting id="axps_team" help="Project teams with a leader and members.">
+                        <field name="group_axps_team"/>
+                    </setting>
+                    <setting id="axps_category" help="Categories to group projects and their tasks.">
+                        <field name="group_axps_category"/>
+                    </setting>
+                    <setting id="axps_priority" help="Low, normal, high and urgent priority on projects and tasks.">
+                        <field name="group_axps_priority"/>
+                    </setting>
+                </block>
+                <block title="Project Suite Rules" name="axps_rules">
+                    <setting id="axps_overdue" company_dependent="1" string="Overdue Reminders"
+                             help="Tasks past their deadline by this number of days are overdue; assignees get a reminder every day.">
+                        <div class="mt8"><field name="axps_overdue_days" class="oe_inline"/> days after the deadline</div>
+                        <div class="mt8"><field name="axps_overdue_digest"/><label for="axps_overdue_digest" string="One email per user with all their overdue tasks" class="o_light_label"/></div>
+                    </setting>
+                    <setting id="axps_start" company_dependent="1" string="Start Date Reminders"
+                             help="Assignees are reminded of tasks starting within this number of days.">
+                        <div class="mt8"><field name="axps_start_notice_days" class="oe_inline"/> days before the start date</div>
+                    </setting>
+                    <setting id="axps_subtasks" company_dependent="1" string="Subtask Rules"
+                             help="Keep parent tasks and their subtasks consistent.">
+                        <div class="mt8"><field name="axps_block_parent_close"/><label for="axps_block_parent_close" string="Block marking a task done while subtasks are open" class="o_light_label"/></div>
+                        <div><field name="axps_close_subtasks"/><label for="axps_close_subtasks" string="Cancel open subtasks with their task" class="o_light_label"/></div>
+                    </setting>
+                    <setting id="axps_assign" company_dependent="1" string="Auto Assignment"
+                             help="When a task moves to a stage with users to assign, add them or replace the assignees.">
+                        <field name="axps_auto_assign_mode" widget="radio"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

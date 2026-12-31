@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axps_checklist_template_list" model="ir.ui.view">
+        <field name="name">axps.checklist.template.list</field>
+        <field name="model">axps.checklist.template</field>
+        <field name="arch" type="xml">
+            <list string="Checklist Templates">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="apply_to"/>
+                <field name="item_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_axps_checklist_template_form" model="ir.ui.view">
+        <field name="name">axps.checklist.template.form</field>
+        <field name="model">axps.checklist.template</field>
+        <field name="arch" type="xml">
+            <form string="Checklist Template">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Website Launch"/></h1></div>
+                    <group>
+                        <field name="apply_to" widget="radio" options="{'horizontal': true}"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_axps_checklist_template" model="ir.actions.act_window">
+        <field name="name">Checklist Templates</field>
+        <field name="res_model">axps.checklist.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a checklist template</p>
+            <p>Lists of items to add to projects and tasks in one click. You can also import them from a spreadsheet.</p>
+        </field>
+    </record>
+
+    <record id="view_axps_checklist_line_list" model="ir.ui.view">
+        <field name="name">axps.checklist.line.list</field>
+        <field name="model">axps.checklist.line</field>
+        <field name="arch" type="xml">
+            <list string="Checklist Items" editable="bottom" decoration-success="state == 'done'" decoration-muted="state == 'cancel'">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description" optional="show"/>
+                <field name="scope_project_id" optional="show"/>
+                <field name="task_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'new'"/>
+                <field name="done_by_id" optional="hide"/>
+                <field name="done_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_axps_checklist_line_search" model="ir.ui.view">
+        <field name="name">axps.checklist.line.search</field>
+        <field name="model">axps.checklist.line</field>
+        <field name="arch" type="xml">
+            <search string="Checklist Items">
+                <field name="name"/>
+                <field name="scope_project_id"/>
+                <field name="task_id"/>
+                <filter string="To Do" name="todo" domain="[('state', '=', 'new')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter string="Project" name="group_project" context="{'group_by': 'scope_project_id'}"/>
+                    <filter string="Task" name="group_task" context="{'group_by': 'task_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_axps_checklist_line" model="ir.actions.act_window">
+        <field name="name">Checklist Items</field>
+        <field name="res_model">axps.checklist.line</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_todo': 1, 'search_default_group_project': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,33 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_category_user,category user,model_axps_project_category,base.group_user,1,0,0,0
+access_category_manager,category manager,model_axps_project_category,project.group_project_manager,1,1,1,1
+access_team_user,team user,model_axps_project_team,base.group_user,1,0,0,0
+access_team_manager,team manager,model_axps_project_team,project.group_project_manager,1,1,1,1
+access_stage_template_user,stage template user,model_axps_stage_template,base.group_user,1,0,0,0
+access_stage_template_manager,stage template manager,model_axps_stage_template,project.group_project_manager,1,1,1,1
+access_checklist_template_user,checklist template user,model_axps_checklist_template,base.group_user,1,0,0,0
+access_checklist_template_manager,checklist template manager,model_axps_checklist_template,project.group_project_manager,1,1,1,1
+access_checklist_template_line_user,checklist template line user,model_axps_checklist_template_line,base.group_user,1,0,0,0
+access_checklist_template_line_manager,checklist template line manager,model_axps_checklist_template_line,project.group_project_manager,1,1,1,1
+access_checklist_line_user,checklist line user,model_axps_checklist_line,project.group_project_user,1,1,1,1
+access_task_template_user,task template user,model_axps_task_template,project.group_project_user,1,0,0,0
+access_task_template_manager,task template manager,model_axps_task_template,project.group_project_manager,1,1,1,1
+access_task_template_line_user,task template line user,model_axps_task_template_line,project.group_project_user,1,0,0,0
+access_task_template_line_manager,task template line manager,model_axps_task_template_line,project.group_project_manager,1,1,1,1
+access_document_user,document user,model_axps_document,project.group_project_user,1,1,1,1
+access_timer_reader,timer reader,model_axps_task_timer,project.group_project_user,1,0,0,0
+access_timer_user,timer user,model_axps_task_timer,hr_timesheet.group_hr_timesheet_user,1,1,1,1
+access_custom_tab_user,custom tab user,model_axps_custom_tab,base.group_user,1,0,0,0
+access_custom_tab_manager,custom tab manager,model_axps_custom_tab,group_axps_custom_fields,1,1,1,1
+access_custom_field_user,custom field user,model_axps_custom_field,base.group_user,1,0,0,0
+access_custom_field_manager,custom field manager,model_axps_custom_field,group_axps_custom_fields,1,1,1,1
+access_mass_task_update,mass task update,model_axps_mass_task_update,project.group_project_user,1,1,1,1
+access_mass_project_stages,mass project stages,model_axps_mass_project_stages,project.group_project_manager,1,1,1,1
+access_generate_tasks,generate tasks,model_axps_generate_tasks,project.group_project_manager,1,1,1,1
+access_checklist_apply,checklist apply,model_axps_checklist_apply,project.group_project_user,1,1,1,1
+access_checklist_import,checklist import,model_axps_checklist_import,project.group_project_user,1,1,1,1
+access_timer_stop,timer stop,model_axps_timer_stop,hr_timesheet.group_hr_timesheet_user,1,1,1,1
+access_checklist_line_manager,checklist line manager,model_axps_checklist_line,project.group_project_manager,1,1,1,1
+access_document_manager,document manager,model_axps_document,project.group_project_manager,1,1,1,1
+access_timer_manager,timer manager,model_axps_task_timer,project.group_project_manager,1,1,1,1
+access_timer_approver,timer approver,model_axps_task_timer,hr_timesheet.group_hr_timesheet_approver,1,1,1,1

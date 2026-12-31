@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axps" model="ir.ui.view">
+        <field name="name">res.config.settings.form.axps</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='project']" position="inside">
+                <h2>Project Suite</h2>
+                <div class="row mt16 o_settings_container" name="axps_features">
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_checklist">
+                        <div class="o_setting_left_pane"><field name="group_axps_checklist"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="group_axps_checklist"/>
+                            <div class="text-muted">Checklists on projects and tasks, with templates and spreadsheet import.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_timer">
+                        <div class="o_setting_left_pane"><field name="group_axps_timer"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="group_axps_timer"/>
+                            <div class="text-muted">Start and stop a timer on tasks; the time goes to the timesheet.</div>
+                            <div class="content-group mt8" attrs="{'invisible': [('group_axps_timer', '=', False)]}">
+                                <div class="row"><label for="axps_timer_rounding" string="Round up to" class="col-6 o_light_label"/><div class="col-6"><field name="axps_timer_rounding" class="oe_inline"/> minutes</div></div>
+                                <div class="row"><label for="axps_timer_minimum" string="At least" class="col-6 o_light_label"/><div class="col-6"><field name="axps_timer_minimum" class="oe_inline"/> minutes</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_document">
+                        <div class="o_setting_left_pane"><field name="group_axps_document"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="group_axps_document"/>
+                            <div class="text-muted">Documents on projects and tasks with expiry dates and reminders.</div>
+                            <div class="content-group mt8" attrs="{'invisible': [('group_axps_document', '=', False)]}"><field name="axps_doc_notice_days" class="oe_inline"/> days before expiry</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_team">
+                        <div class="o_setting_left_pane"><field name="group_axps_team"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="group_axps_team"/>
+                            <div class="text-muted">Project teams with a leader and members.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_category">
+                        <div class="o_setting_left_pane"><field name="group_axps_category"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="group_axps_category"/>
+                            <div class="text-muted">Categories to group projects and their tasks.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_priority">
+                        <div class="o_setting_left_pane"><field name="group_axps_priority"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="group_axps_priority"/>
+                            <div class="text-muted">Low, normal, high and urgent priority on projects and tasks.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_overdue">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Overdue Reminders</span>
+                            <span class="fa fa-lg fa-building-o" title="Values set here are company-specific." role="img" aria-label="Values set here are company-specific."/>
+                            <div class="text-muted">Tasks past their deadline by this number of days are overdue; assignees get a reminder every day.</div>
+                            <div class="mt8"><field name="axps_overdue_days" class="oe_inline"/> days after the deadline</div><div class="mt8"><field name="axps_overdue_digest"/><label for="axps_overdue_digest" string="One email per user with all their overdue tasks" class="o_light_label"/></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_start">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Start Date Reminders</span>
+                            <span class="fa fa-lg fa-building-o" title="Values set here are company-specific." role="img" aria-label="Values set here are company-specific."/>
+                            <div class="text-muted">Assignees are reminded of tasks starting within this number of days.</div>
+                            <div class="mt8"><field name="axps_start_notice_days" class="oe_inline"/> days before the start date</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_subtasks">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Subtask Rules</span>
+                            <span class="fa fa-lg fa-building-o" title="Values set here are company-specific." role="img" aria-label="Values set here are company-specific."/>
+                            <div class="text-muted">Keep parent tasks and their subtasks consistent.</div>
+                            <div class="mt8"><field name="axps_block_parent_close"/><label for="axps_block_parent_close" string="Block marking a task done while subtasks are open" class="o_light_label"/></div><div><field name="axps_close_subtasks"/><label for="axps_close_subtasks" string="Close open subtasks with their task" class="o_light_label"/></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axps_assign">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Auto Assignment</span>
+                            <span class="fa fa-lg fa-building-o" title="Values set here are company-specific." role="img" aria-label="Values set here are company-specific."/>
+                            <div class="text-muted">When a task moves to a stage with users to assign, add them or replace the assignees.</div>
+                            <field name="axps_auto_assign_mode" widget="radio"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

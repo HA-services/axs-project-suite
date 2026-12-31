@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_milestone_list_axps" model="ir.ui.view">
+        <field name="name">project.milestone.list.axps</field>
+        <field name="model">project.milestone</field>
+        <field name="inherit_id" ref="project.project_milestone_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_reached']" position="before">
+                <field name="axps_state" optional="show" widget="badge" decoration-success="axps_state == 'done'" decoration-info="axps_state == 'progress'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_milestone_form_axps" model="ir.ui.view">
+        <field name="name">project.milestone.form.axps</field>
+        <field name="model">project.milestone</field>
+        <field name="inherit_id" ref="project.project_milestone_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='deadline']" position="after">
+                <field name="axps_state" widget="radio" options="{'horizontal': true}"/>
+                <field name="axps_expiry"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_milestone_kanban_axps" model="ir.ui.view">
+        <field name="name">project.milestone.kanban.axps</field>
+        <field name="model">project.milestone</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="axps_state" class="o_axps_milestone_kanban" group_create="0" group_delete="0" group_edit="0">
+                <field name="axps_expiry"/>
+                <field name="task_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                        <field name="name" class="fw-bold"/>
+                        <div class="text-muted small"><field name="project_id"/></div>
+                        <div class="d-flex mt-1 small">
+                            <span t-att-class="record.axps_expiry.raw_value == 'expired' ? 'text-danger' : (record.axps_expiry.raw_value == 'today' ? 'text-warning' : 'text-muted')"><field name="deadline"/></span>
+                            <button name="action_axps_tasks" type="object" class="btn btn-link btn-sm p-0 ms-auto o_axps_milestone_tasks" title="Open the tasks of the milestone"><t t-out="record.task_count.raw_value"/> tasks</button>
+                        </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_milestone_search_axps" model="ir.ui.view">
+        <field name="name">project.milestone.search.axps</field>
+        <field name="model">project.milestone</field>
+        <field name="arch" type="xml">
+            <search string="Milestones">
+                <field name="name"/>
+                <field name="project_id"/>
+                <filter string="Expired" name="expired" domain="[('axps_expiry', '=', 'expired')]"/>
+                <filter string="Due Today" name="today" domain="[('axps_expiry', '=', 'today')]"/>
+                <filter string="Not Reached" name="open" domain="[('is_reached', '=', False)]"/>
+                <group>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Stage" name="group_state" context="{'group_by': 'axps_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_axps_milestone" model="ir.actions.act_window">
+        <field name="name">Milestones</field>
+        <field name="res_model">project.milestone</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_milestone_search_axps"/>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_milestone_kanban_axps')}), (0, 0, {'view_mode': 'tree', 'view_id': ref('project.project_milestone_view_tree')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No milestone yet</p>
+            <p>Milestones of all projects, by stage: New, In Progress and Complete.</p>
+        </field>
+    </record>
+</odoo>
